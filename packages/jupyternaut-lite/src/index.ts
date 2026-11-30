@@ -33,7 +33,8 @@ import {
 import {
   ICommandPalette,
   IThemeManager,
-  Notification
+  Notification,
+  WidgetTracker
 } from '@jupyterlab/apputils';
 
 import { ICompletionProviderManager } from '@jupyterlab/completer';
@@ -106,7 +107,7 @@ import {
   type IConnectAccountOptions
 } from './tokens';
 
-// The settings widget is created on activation so the layout restorer can track it.
+// The settings widget is created by the open settings command.
 // eslint-disable-next-line jupyter/prefer-lazy-imports
 import { AISettingsWidget } from './widgets/ai-settings';
 
@@ -659,34 +660,49 @@ const settingsPanelPlugin: JupyterFrontEndPlugin<void> = {
       'jupyter-mcp-manager:manager.mcpSettings'
     ).fieldRenderer;
 
-    const settingsWidget = new AISettingsWidget({
-      settingsModel,
-      agentSettings,
-      agentManagerFactory,
-      themeManager,
-      providerRegistry,
-      secretsAccess,
-      trans,
-      mcpServerRenderer
+    // Without the secrets manager, API keys are stored in the settings.
+    if (!secretsAccess.isAvailable) {
+      void settingsModel.updateConfig({ useSecretsManager: false });
+    }
+
+    const tracker = new WidgetTracker<AISettingsWidget>({
+      namespace: 'jupyternaut-lite-settings'
     });
-    settingsWidget.title.icon = settingsIcon;
-    settingsWidget.title.iconClass = 'jp-ai-settings-icon';
 
     const open = () => {
-      let widget = Array.from(app.shell.widgets('main')).find(
-        w => w.id === 'jupyternaut-lite-settings'
-      ) as AISettingsWidget | undefined;
-
-      if (!widget) {
-        widget = settingsWidget;
-        app.shell.add(widget, 'main');
+      const existing = tracker.find(() => true);
+      if (existing) {
+        // A layout restore can leave the tracked panel detached.
+        if (!existing.isAttached) {
+          app.shell.add(existing, 'main');
+        }
+        app.shell.activateById(existing.id);
+        return;
       }
 
-      app.shell.activateById(widget.id);
+      const widget = new AISettingsWidget({
+        settingsModel,
+        agentSettings,
+        agentManagerFactory,
+        themeManager,
+        providerRegistry,
+        secretsAccess,
+        trans,
+        mcpServerRenderer
+      });
+      widget.title.icon = settingsIcon;
+      widget.title.iconClass = 'jp-ai-settings-icon';
+      void tracker.add(widget);
+      app.shell.add(widget, 'main');
     };
 
+    // Restore the panel through the open command, so that it is added to the
+    // shell like any other main area widget.
     if (restorer) {
-      restorer.add(settingsWidget, settingsWidget.id);
+      void restorer.restore(tracker, {
+        command: CommandIds.openSettings,
+        name: () => 'settings'
+      });
     }
 
     app.commands.addCommand(CommandIds.openSettings, {
