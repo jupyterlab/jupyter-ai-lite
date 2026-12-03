@@ -107,9 +107,7 @@ import {
   type IConnectAccountOptions
 } from './tokens';
 
-// The settings widget is created by the open settings command.
-// eslint-disable-next-line jupyter/prefer-lazy-imports
-import { AISettingsWidget } from './widgets/ai-settings';
+import type { AISettingsWidget } from './widgets/ai-settings';
 
 namespace Private {
   let aiSecretsToken: symbol | null = null;
@@ -669,7 +667,7 @@ const settingsPanelPlugin: JupyterFrontEndPlugin<void> = {
       namespace: 'jupyternaut-lite-settings'
     });
 
-    const open = () => {
+    const open = async (): Promise<void> => {
       const existing = tracker.find(() => true);
       if (existing) {
         // A layout restore can leave the tracked panel detached.
@@ -678,6 +676,12 @@ const settingsPanelPlugin: JupyterFrontEndPlugin<void> = {
         }
         app.shell.activateById(existing.id);
         return;
+      }
+
+      const { AISettingsWidget } = await import('./widgets/ai-settings');
+      // Another call may have opened the panel while the module loaded.
+      if (tracker.find(() => true)) {
+        return open();
       }
 
       const widget = new AISettingsWidget({
@@ -710,9 +714,7 @@ const settingsPanelPlugin: JupyterFrontEndPlugin<void> = {
       caption: trans.__('Configure AI providers and behavior'),
       icon: settingsIcon,
       iconClass: 'jp-ai-settings-icon',
-      execute: () => {
-        open();
-      },
+      execute: () => open(),
       describedBy: {
         args: {}
       }
