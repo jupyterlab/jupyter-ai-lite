@@ -247,7 +247,7 @@ export const genericProvider: IProviderInfo = {
       baseURL: options.baseURL ?? '',
       ...(options.headers && { headers: options.headers })
     });
-    const modelName = options.model || 'gpt-4o';
+    const modelName = options.model ?? '';
     return openaiCompatible(modelName);
   }
 };
