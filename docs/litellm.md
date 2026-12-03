@@ -12,14 +12,14 @@ Using LiteLLM Proxy with Jupyter AI Lite provides flexibility to switch between 
 
 ```yaml
 model_list:
-  - model_name: gpt-5
+  - model_name: gpt-6.2-sol
     litellm_params:
-      model: gpt-5
+      model: gpt-6.2-sol
       api_key: os.environ/OPENAI_API_KEY
 
   - model_name: claude-sonnet
     litellm_params:
-      model: claude-sonnet-4-5-20250929
+      model: claude-sonnet-5-5
       api_key: os.environ/ANTHROPIC_API_KEY
 ```
 
@@ -36,7 +36,7 @@ The proxy will start on `http://0.0.0.0:4000` by default.
 Configure the [Generic provider (OpenAI-compatible)](./usage.md#using-a-generic-openai-compatible-provider) with the following settings:
 
 - **Base URL**: `http://0.0.0.0:4000` (or your proxy server URL)
-- **Model**: The model name from your `litellm_config.yaml` (e.g., `gpt-5`, `claude-sonnet`)
+- **Model**: The model name from your `litellm_config.yaml` (e.g., `gpt-6.2-sol`, `claude-sonnet`)
 - **API Key (optional)**: If the LiteLLM Proxy server requires an API key, provide it here.
 
 :::{important}

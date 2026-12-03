@@ -32,7 +32,7 @@ curl http://localhost:8000/health
 Configure the [Generic provider (OpenAI-compatible)](./usage.md#using-a-generic-openai-compatible-provider) with the following settings:
 
 - **Base URL**: `http://localhost:8000/v1` (or your gateway server URL)
-- **Model**: The model name with provider prefix (e.g., `openai:gpt-4`, `anthropic:claude-sonnet-4-5-20250929`)
+- **Model**: The model name with provider prefix (e.g., `openai:gpt-6.2-sol`, `anthropic:claude-sonnet-5-5`)
 - **API Key**: Your gateway virtual API key
 
 :::{tip}
@@ -49,7 +49,7 @@ The response will contain a key starting with `gw-`. Use this virtual key as you
 :::
 
 :::{note}
-any-llm-gateway uses the `provider:model` format for model names (e.g., `openai:gpt-4`). Check your gateway configuration for available models.
+any-llm-gateway uses the `provider:model` format for model names (e.g., `openai:gpt-6.2-sol`). Check your gateway configuration for available models.
 :::
 
 :::{note}
