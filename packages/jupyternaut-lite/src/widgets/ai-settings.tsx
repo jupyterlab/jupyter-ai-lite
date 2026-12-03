@@ -7,6 +7,7 @@ import type { IAgentConfig, IAgentSettings } from '@jupyter-ai/agent-lite';
 import { IThemeManager } from '@jupyterlab/apputils';
 import type { TranslationBundle } from '@jupyterlab/translation';
 import { ReactWidget } from '@jupyterlab/ui-components';
+import type { Message } from '@lumino/messaging';
 import { Debouncer } from '@lumino/polling';
 import Add from '@mui/icons-material/Add';
 import CheckCircle from '@mui/icons-material/CheckCircle';
@@ -101,9 +102,16 @@ export class AISettingsWidget extends ReactWidget {
 
     // Disable the secrets manager if the token is empty.
     if (!options.secretsAccess.isAvailable) {
-      this._settingsModel.updateConfig({ useSecretsManager: false });
       this._secretsAccess = undefined;
     }
+  }
+
+  /**
+   * Dispose the widget when it is closed, so that it is not restored on reload.
+   */
+  protected onCloseRequest(msg: Message): void {
+    super.onCloseRequest(msg);
+    this.dispose();
   }
 
   /**
@@ -274,10 +282,15 @@ const AISettingsComponent: React.FC<IAISettingsComponentProps> = ({
     []
   );
 
-  // Cleanup debouncer on unmount
+  // Cleanup debouncer on unmount, and save the prompt edits it has not saved yet
+  // (the widget is disposed when its tab is closed).
   useEffect(() => {
     return () => {
       promptDebouncer.dispose();
+      void model.updateConfig({
+        systemPrompt: systemPromptValueRef.current,
+        completionSystemPrompt: completionPromptValueRef.current
+      });
     };
   }, [promptDebouncer]);
 
