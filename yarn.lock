@@ -6423,14 +6423,14 @@ __metadata:
   linkType: hard
 
 "dompurify@npm:^3.3.3":
-  version: 3.4.17
-  resolution: "dompurify@npm:3.4.17"
+  version: 3.5.1
+  resolution: "dompurify@npm:3.5.1"
   dependencies:
     "@types/trusted-types": ^2.0.7
   dependenciesMeta:
     "@types/trusted-types":
       optional: true
-  checksum: 7db2c669f966047fc605321df29369acd8bf25265309b169eca620b79dfa30cc87142fa83b868ddca3636527e97e85afd76a583ea82b68303050218216e1c8b6
+  checksum: 90a39d715b5b30dd160777c8c5801c6fdb7123c287c5db43fa9d7fab40a650cd2796c6db63293a9c98e4b8907d8886878e9d9dfee91288ffb94be5c0e76a8b94
   languageName: node
   linkType: hard
 
@@ -7659,9 +7659,9 @@ __metadata:
   linkType: hard
 
 "ip-address@npm:^10.0.1":
-  version: 10.7.5
-  resolution: "ip-address@npm:10.7.5"
-  checksum: 1c3502a815f224cc74c2f230439a52437bf9ace20fd2e0f48fb8f2e9654920988901c93a7c482cde37c946309544ab24ab0edafc9ba1b61eb9a0269311e1b894
+  version: 10.7.7
+  resolution: "ip-address@npm:10.7.7"
+  checksum: 6b75e987b3678ba8d58fc459daeaa827b0de27b09fbe48f8185da030fa124e57d84babfa8918653bb29d880386048a02f8db0adb794aa58d50cc277150cd772b
   languageName: node
   linkType: hard
 
