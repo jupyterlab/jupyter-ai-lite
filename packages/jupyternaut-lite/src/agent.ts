@@ -1481,12 +1481,7 @@ namespace Private {
   >;
 
   // Not `image/*`: `image/svg+xml` outputs are text, which providers reject as images.
-  const IMAGE_MIME_TYPES = new Set([
-    'image/png',
-    'image/jpeg',
-    'image/gif',
-    'image/webp'
-  ]);
+  const IMAGE_MIME_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 
   /**
    * Send the images and PDFs found in the display outputs of a tool
