@@ -5,6 +5,7 @@
 
 import { createMCPClient, type MCPClient } from '@ai-sdk/mcp';
 import {
+  extractMimeBundles,
   type IAgentSettings,
   type ISkillRegistry,
   type ISkillSummary,
@@ -33,7 +34,11 @@ import {
 import { IMcpManager } from 'jupyter-mcp-manager';
 import { ISecretsManager } from 'jupyter-secrets-manager';
 
-import { getEffectiveContextWindow } from './providers/model-info';
+import {
+  getEffectiveContextWindow,
+  modelSupportsImages,
+  modelSupportsPdf
+} from './providers/model-info';
 import { createModel } from './providers/models';
 import {
   createProviderTools,
@@ -871,7 +876,13 @@ export class AgentManager implements IAgentManager {
     const tools = this._buildRuntimeTools({
       providerInfo: activeProviderInfo,
       customSettings: activeProviderConfig?.customSettings,
-      functionTools,
+      functionTools: Private.addFileOutputsToTools(functionTools, {
+        images: modelSupportsImages(
+          activeProviderConfig,
+          this._providerRegistry
+        ),
+        pdf: modelSupportsPdf(activeProviderConfig, this._providerRegistry)
+      }),
       includeProviderTools: canUseTools
     });
 
@@ -1462,6 +1473,76 @@ namespace Private {
             )
           }
         : message
+    );
+  };
+
+  type ToolModelOutput = Awaited<
+    ReturnType<NonNullable<Tool['toModelOutput']>>
+  >;
+
+  // Not `image/*`: `image/svg+xml` outputs are text, which providers reject as images.
+  const IMAGE_MIME_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
+
+  /**
+   * Send the images and PDFs found in the display outputs of a tool
+   * result to the model as files, instead of as base64 text in the JSON.
+   */
+  export const addFileOutputsToTools = (
+    tools: ToolMap,
+    supports: { images: boolean; pdf: boolean }
+  ): ToolMap => {
+    const isSupported = (mediaType: string): boolean => {
+      if (IMAGE_MIME_TYPES.has(mediaType)) {
+        return supports.images;
+      }
+      return mediaType === 'application/pdf' && supports.pdf;
+    };
+
+    const toModelOutput = ({
+      output
+    }: {
+      output: unknown;
+    }): ToolModelOutput => {
+      const files = new Map<string, string>();
+      for (const { data } of extractMimeBundles(output, new Set())) {
+        for (const [mediaType, value] of Object.entries(data)) {
+          if (typeof value === 'string' && isSupported(mediaType)) {
+            files.set(value, mediaType);
+          }
+        }
+      }
+
+      if (files.size === 0) {
+        if (typeof output === 'string') {
+          return { type: 'text', value: output };
+        }
+        return {
+          type: 'json',
+          value: JSON.parse(JSON.stringify(output) ?? 'null')
+        };
+      }
+
+      const text = JSON.stringify(output, (_key, value) =>
+        files.has(value) ? `[${files.get(value)} attached]` : value
+      );
+      return {
+        type: 'content',
+        value: [
+          { type: 'text', text },
+          ...Array.from(files, ([data, mediaType]) => ({
+            type: 'file' as const,
+            data: { type: 'data' as const, data },
+            mediaType
+          }))
+        ]
+      };
+    };
+
+    return Object.fromEntries(
+      Object.entries(tools).map(([name, tool]) => [
+        name,
+        tool.toModelOutput ? tool : { ...tool, toModelOutput }
+      ])
     );
   };
 

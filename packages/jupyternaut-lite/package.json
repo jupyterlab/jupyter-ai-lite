@@ -47,7 +47,7 @@
     "@ai-sdk/anthropic": "^4.0.113",
     "@ai-sdk/google": "^4.0.130",
     "@ai-sdk/mcp": "^2.0.108",
-    "@ai-sdk/mistral": "^4.0.93",
+    "@ai-sdk/mistral": "^4.0.94",
     "@ai-sdk/openai": "^4.0.127",
     "@ai-sdk/openai-compatible": "^3.0.98",
     "@jupyter-ai/agent-lite": "^0.22.0",

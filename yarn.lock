@@ -56,19 +56,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ai-sdk/mistral@npm:^4.0.93":
-  version: 4.0.93
-  resolution: "@ai-sdk/mistral@npm:4.0.93"
+"@ai-sdk/mistral@npm:^4.0.94":
+  version: 4.0.95
+  resolution: "@ai-sdk/mistral@npm:4.0.95"
   dependencies:
     "@ai-sdk/provider": 4.0.40
-    "@ai-sdk/provider-utils": 5.0.87
+    "@ai-sdk/provider-utils": 5.0.88
   peerDependencies:
     livekit-client: ^2.23.0
     zod: ^3.25.76 || ^4.1.8
   peerDependenciesMeta:
     livekit-client:
       optional: true
-  checksum: 8d34cc8bbf81175c2a902110a2ff06cc856a34294fcc89c9aaf1461f20cdab0eb30507c05ff3e6d44f99ec255c1d7bd3b50f694af8d15875a09fb759702fd1c2
+  checksum: 0357d9a5a7ee7afd5c82218ddbba57d57d7362c762ba47bfbf1ee707643ef2f75c120d38394ea3c7083f893c80243a5bd1f5746d9fc74a28252f9a0f117c8218
   languageName: node
   linkType: hard
 
@@ -107,6 +107,20 @@ __metadata:
   peerDependencies:
     zod: ^3.25.76 || ^4.1.8
   checksum: 787cfff4c641a4acff589eff7a15e736b5511b9f8ac0594179ad72ebfb1c6def2e97d40463f71af6e29c7d5549975385da904ddfad78bf1da3982ffaa5b63483
+  languageName: node
+  linkType: hard
+
+"@ai-sdk/provider-utils@npm:5.0.88":
+  version: 5.0.88
+  resolution: "@ai-sdk/provider-utils@npm:5.0.88"
+  dependencies:
+    "@ai-sdk/provider": 4.0.40
+    "@standard-schema/spec": ^1.1.0
+    "@workflow/serde": 4.1.0
+    eventsource-parser: ^3.1.1
+  peerDependencies:
+    zod: ^3.25.76 || ^4.1.8
+  checksum: 11a4d9da3baa2ecaecf77482ed774c3aec7861cf7b4c88f528300758a1c5a335c3e47f6933055de05955d76e5f2586480cede08d56d75bc07e5c2da9b0aa4082
   languageName: node
   linkType: hard
 
@@ -2403,7 +2417,7 @@ __metadata:
     "@ai-sdk/anthropic": ^4.0.113
     "@ai-sdk/google": ^4.0.130
     "@ai-sdk/mcp": ^2.0.108
-    "@ai-sdk/mistral": ^4.0.93
+    "@ai-sdk/mistral": ^4.0.94
     "@ai-sdk/openai": ^4.0.127
     "@ai-sdk/openai-compatible": ^3.0.98
     "@jupyter-ai/agent-lite": ^0.22.0
