@@ -24,20 +24,19 @@ export const anthropicProvider: IProviderInfo = {
   name: 'Anthropic Claude',
   apiKeyRequirement: 'required',
   defaultModels: [
+    'claude-opus-5-5',
+    'claude-sonnet-5-5',
+    'claude-haiku-5-5',
+    'claude-fable-5-2',
+    'claude-fable-5-1',
+    'claude-fable-5',
+    'claude-opus-5',
+    'claude-sonnet-5',
+    'claude-opus-4-8',
+    'claude-opus-4-7',
     'claude-opus-4-6',
     'claude-sonnet-4-6',
-    'claude-opus-4-5',
-    'claude-opus-4-5-20251101',
-    'claude-sonnet-4-5',
-    'claude-sonnet-4-5-20250929',
-    'claude-haiku-4-5',
-    'claude-haiku-4-5-20251001',
-    'claude-opus-4-1',
-    'claude-opus-4-1-20250805',
-    'claude-opus-4-0',
-    'claude-opus-4-20250514',
-    'claude-sonnet-4-0',
-    'claude-sonnet-4-20250514'
+    'claude-haiku-4-5'
   ],
   modelInfo: BUILT_IN_PROVIDER_MODEL_INFO.anthropic,
   supportsBaseURL: true,
@@ -74,18 +73,16 @@ export const googleProvider: IProviderInfo = {
   name: 'Google Generative AI',
   apiKeyRequirement: 'required',
   defaultModels: [
+    'gemini-4-hydrogen',
+    'gemini-4-carbon',
+    'gemini-4-neon',
+    'gemini-4-argon',
+    'gemini-3.8-flash',
+    'gemini-3.6-flash',
+    'gemini-3.5-flash-lite',
     'gemini-3.1-pro-preview',
     'gemini-3.1-pro-preview-customtools',
-    'gemini-3.1-flash-image-preview',
-    'gemini-3.1-flash-lite-preview',
-    'gemini-3-pro-image-preview',
     'gemini-3-flash-preview',
-    'gemini-2.5-pro',
-    'gemini-2.5-flash',
-    'gemini-2.5-flash-image',
-    'gemini-2.5-flash-lite',
-    'gemini-2.5-computer-use-preview-10-2025',
-    'deep-research-pro-preview-12-2025',
     'gemini-pro-latest',
     'gemini-flash-latest',
     'gemini-flash-lite-latest'
@@ -100,7 +97,7 @@ export const googleProvider: IProviderInfo = {
       apiKey: options.apiKey,
       ...(options.baseURL && { baseURL: options.baseURL })
     });
-    const modelName = options.model || 'gemini-2.5-flash';
+    const modelName = options.model || 'gemini-4-hydrogen';
     return google(modelName);
   }
 };
@@ -114,18 +111,10 @@ export const mistralProvider: IProviderInfo = {
   apiKeyRequirement: 'required',
   defaultModels: [
     'mistral-large-latest',
-    'mistral-medium-latest',
-    'mistral-medium-2508',
     'mistral-small-latest',
-    'mistral-small-2506',
-    'ministral-3b-latest',
-    'ministral-8b-latest',
     'ministral-14b-latest',
-    'magistral-small-latest',
-    'magistral-medium-latest',
-    'pixtral-large-latest',
-    'codestral-latest',
-    'devstral-latest'
+    'ministral-8b-latest',
+    'ministral-3b-latest'
   ],
   modelInfo: BUILT_IN_PROVIDER_MODEL_INFO.mistral,
   supportsBaseURL: true,
@@ -150,52 +139,20 @@ export const openaiProvider: IProviderInfo = {
   name: 'OpenAI',
   apiKeyRequirement: 'required',
   defaultModels: [
+    'gpt-6.2-sol',
+    'gpt-6.2-astra',
+    'gpt-6.1-terra',
+    'gpt-6-luna',
+    'gpt-6.1-sol',
+    'gpt-6-sol',
+    'gpt-6-astra',
+    'gpt-5.6',
+    'gpt-5.6-sol',
+    'gpt-5.6-terra',
+    'gpt-5.6-luna',
+    'gpt-5.5',
     'gpt-5.4',
-    'gpt-5.4-mini',
-    'gpt-5.4-nano',
-    'gpt-5.2',
-    'gpt-5.2-2025-12-11',
-    'gpt-5.2-chat-latest',
-    'gpt-5.2-pro',
-    'gpt-5.2-pro-2025-12-11',
-    'gpt-5.2-codex',
-    'gpt-5.1',
-    'gpt-5.1-2025-11-13',
-    'gpt-5.1-chat-latest',
-    'gpt-5',
-    'gpt-5-2025-08-07',
-    'gpt-5-chat-latest',
-    'gpt-5-mini',
-    'gpt-5-mini-2025-08-07',
-    'gpt-5-nano',
-    'gpt-5-nano-2025-08-07',
-    'o4-mini',
-    'o4-mini-2025-04-16',
-    'o3-pro',
-    'o3',
-    'o3-2025-04-16',
-    'o3-mini',
-    'o3-mini-2025-01-31',
-    'o1',
-    'o1-2024-12-17',
-    'gpt-4.1',
-    'gpt-4.1-2025-04-14',
-    'gpt-4.1-mini',
-    'gpt-4.1-mini-2025-04-14',
-    'gpt-4.1-nano',
-    'gpt-4.1-nano-2025-04-14',
-    'gpt-4o',
-    'gpt-4o-2024-05-13',
-    'gpt-4o-2024-08-06',
-    'gpt-4o-2024-11-20',
-    'gpt-4o-mini',
-    'gpt-4o-mini-2024-07-18',
-    'gpt-4o-search-preview',
-    'gpt-4o-search-preview-2025-03-11',
-    'gpt-4o-mini-search-preview',
-    'gpt-4o-mini-search-preview-2025-03-11',
-    'gpt-3.5-turbo',
-    'gpt-3.5-turbo-0125'
+    'gpt-5.4-mini'
   ],
   modelInfo: BUILT_IN_PROVIDER_MODEL_INFO.openai,
   supportsBaseURL: true,
@@ -212,7 +169,7 @@ export const openaiProvider: IProviderInfo = {
       ...(options.baseURL && { baseURL: options.baseURL }),
       ...(options.headers && { headers: options.headers })
     });
-    const modelName = options.model || 'gpt-4o';
+    const modelName = options.model || 'gpt-6.2-sol';
     return openai(modelName);
   }
 };
@@ -290,7 +247,7 @@ export const genericProvider: IProviderInfo = {
       baseURL: options.baseURL ?? '',
       ...(options.headers && { headers: options.headers })
     });
-    const modelName = options.model || 'gpt-4o';
+    const modelName = options.model ?? '';
     return openaiCompatible(modelName);
   }
 };

@@ -10,7 +10,7 @@ license = { file = "LICENSE" }
 dynamic = ["version"]
 
 [dependency-groups]
-release = ["uv==0.12.17"]
+release = ["uv==0.13.4"]
 
 [tool.hatch.version]
 source = "nodejs"
@@ -20,9 +20,6 @@ packages = []
 
 [tool.hatch.build.targets.sdist]
 include = []
-
-[tool.jupyter-releaser]
-skip = ["check-python"]
 
 [tool.jupyter-releaser.options]
 version_cmd = "cd ../.. && python scripts/bump_version.py --skip-if-dirty"
