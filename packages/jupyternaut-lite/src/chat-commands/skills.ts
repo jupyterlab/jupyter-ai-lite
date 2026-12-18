@@ -49,26 +49,39 @@ export class SkillsCommandProvider implements IChatCommandProvider {
       return;
     }
 
-    if (this._commands.hasCommand(CommandIds.refreshSkills)) {
-      await this._commands.execute(CommandIds.refreshSkills);
-    }
-
     const query = match[1]?.trim();
-    const filtered = this._skillRegistry.listSkills(query);
+    const repo = query?.match(/^add\s+(\S+)$/)?.[1];
 
     let body = '';
-    if (filtered.length === 0) {
-      body = query
-        ? `No skills found matching "${query}".`
-        : 'No skills are currently registered.';
+    if (repo) {
+      try {
+        const names = (await this._commands.execute(CommandIds.addSkills, {
+          repo
+        })) as string[];
+        body = `Added skills from \`${repo}\`: ${names.map(name => `\`${name}\``).join(', ')}.`;
+      } catch (error) {
+        body = `Failed to add skills from \`${repo}\`: ${(error as Error).message}`;
+      }
     } else {
-      const heading = query
-        ? `Skills matching "${query}" (${filtered.length}):`
-        : `Available skills (${filtered.length}):`;
-      const lines = filtered.map(
-        skill => `- \`${skill.name}\` — ${skill.description}`
-      );
-      body = [heading, '', ...lines].join('\n');
+      if (this._commands.hasCommand(CommandIds.refreshSkills)) {
+        await this._commands.execute(CommandIds.refreshSkills);
+      }
+
+      const filtered = this._skillRegistry.listSkills(query);
+
+      if (filtered.length === 0) {
+        body = query
+          ? `No skills found matching "${query}".`
+          : 'No skills are currently registered.';
+      } else {
+        const heading = query
+          ? `Skills matching "${query}" (${filtered.length}):`
+          : `Available skills (${filtered.length}):`;
+        const lines = filtered.map(
+          skill => `- \`${skill.name}\` — ${skill.description}`
+        );
+        body = [heading, '', ...lines].join('\n');
+      }
     }
 
     const chatName = inputModel.chatContext?.name;
@@ -94,7 +107,8 @@ export class SkillsCommandProvider implements IChatCommandProvider {
   private _command: ChatCommand = {
     name: '/skills',
     providerId: this.id,
-    description: 'List available skills'
+    description:
+      'List available skills, or add them with /skills add owner/repo'
   };
 
   private _regex: RegExp = /^\/\w*$/;

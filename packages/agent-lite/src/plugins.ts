@@ -21,7 +21,11 @@ import { DisposableSet } from '@lumino/disposable';
 
 import { forwardAuthCode } from './oauth/openrouter';
 import { AgentSettings } from './settings';
-import { loadSkillsFromPaths, SkillRegistry } from './skills';
+import {
+  addSkillsFromGitHub,
+  loadSkillsFromPaths,
+  SkillRegistry
+} from './skills';
 import {
   CommandIds,
   IAgentSettings,
@@ -239,6 +243,38 @@ const skillsPlugin: JupyterFrontEndPlugin<void> = {
       },
       describedBy: {
         args: {}
+      }
+    });
+
+    app.commands.addCommand(CommandIds.addSkills, {
+      label: trans.__('Add Agents Skills from GitHub'),
+      caption: trans.__(
+        'Download the skills of a GitHub repository into the agents skills directory'
+      ),
+      execute: async args => {
+        const skillsPath = settings.config.skillsPaths[0];
+        if (!skillsPath) {
+          throw new Error('No skills path is configured.');
+        }
+        const names = await addSkillsFromGitHub(
+          docManager.services.contents,
+          args.repo as string,
+          skillsPath
+        );
+        await loadAndRegister();
+        return names;
+      },
+      describedBy: {
+        args: {
+          type: 'object',
+          properties: {
+            repo: {
+              type: 'string',
+              description: trans.__('The GitHub repository, as owner/name')
+            }
+          },
+          required: ['repo']
+        }
       }
     });
 
