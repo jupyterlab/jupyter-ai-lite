@@ -233,4 +233,5 @@ export const AGENT_SETTINGS_ID = '@jupyter-ai/agent-lite:settings';
  */
 export namespace CommandIds {
   export const refreshSkills = '@jupyter-ai/agent-lite:refresh-skills';
+  export const addSkills = '@jupyter-ai/agent-lite:add-skills';
 }

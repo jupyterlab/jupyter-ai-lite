@@ -5,6 +5,7 @@
 
 export { parseSkillMd, type IParsedSkill } from './parse-skill';
 export { loadSkillsFromPaths, type ISkillFileDefinition } from './skill-loader';
+export { addSkillsFromGitHub } from './skill-installer';
 export { SkillRegistry } from './skill-registry';
 export type {
   ISkillDefinition,
