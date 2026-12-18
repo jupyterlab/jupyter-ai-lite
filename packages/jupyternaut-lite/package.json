@@ -69,6 +69,7 @@
     "@jupyterlab/ui-components": "^4.5.8",
     "@lumino/commands": "^2.3.2",
     "@lumino/coreutils": "^2.2.1",
+    "@lumino/messaging": "^2.0.5",
     "@lumino/polling": "^2.1.4",
     "@lumino/signaling": "^2.1.4",
     "@mui/icons-material": "^7",
