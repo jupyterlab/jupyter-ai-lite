@@ -36,6 +36,14 @@ The DeepWiki MCP server allows the AI to search and retrieve documentation about
 
 The GitMCP server enables the AI to fetch and understand code from GitHub repositories.
 
+### Health Vietnam
+
+[Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) provides read-only clinical and nutrition reference tools alongside free WHO Asia-Pacific health calculators.
+
+- **Server URL**: `https://healthvietnam.com/mcp`
+
+The Health Vietnam MCP server supports Streamable HTTP with CORS headers enabled and requires no API key. Content is for educational reference only (non-diagnostic); avoid sending personally identifiable health information.
+
 ## Finding More MCP Servers
 
 The MCP ecosystem is growing rapidly, with directories of available servers at places like the [MCP Servers Repository](https://github.com/modelcontextprotocol/servers).
